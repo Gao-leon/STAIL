@@ -1,0 +1,15 @@
+{
+    "prefix": "reproduce",
+    "dataset": "ODIR-5K",
+    "memory_size": 100,
+    "memory_per_class": 20,
+    "text_memory_per_class": 0,
+    "fixed_memory": true,
+    "shuffle": true,
+    "init_cls": 4,
+    "increment": [4,2,2],
+    "model_name": "wa",
+    "convnet_type": "resnet18",
+    "device": ["2"],
+    "seed": [1993]
+}

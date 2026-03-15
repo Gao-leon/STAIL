@@ -1,0 +1,19 @@
+# Deep Learning & Models
+torch>=1.10.0
+torchvision
+transformers
+accelerate
+bitsandbytes
+
+# Data Processing & Math
+numpy
+scipy
+scikit-learn
+
+# Visualization
+matplotlib
+seaborn
+Pillow
+
+# Utility
+tqdm
