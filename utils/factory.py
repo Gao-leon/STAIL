@@ -1,7 +1,7 @@
 def get_model(model_name, args):
     name = model_name.lower()
-    if name == "icarl_stade":
-        from models.icarl_stade import iCaRLWithText
+    if name == "icarl_stail":
+        from models.icarl_stail import iCaRLWithText
         return iCaRLWithText(args)
     elif name == "icarl":
         from models.icarl import iCaRL
@@ -21,8 +21,8 @@ def get_model(model_name, args):
     elif name == "wa":
         from models.wa import WA
         return WA(args)
-    elif name == "wa_stade":
-        from models.wa_stade import WAWithText
+    elif name == "wa_stail":
+        from models.wa_stail import WAWithText
         return WAWithText(args)
     elif name == "der":
         from models.der import DER
@@ -33,8 +33,8 @@ def get_model(model_name, args):
     elif name == "replay":
         from models.replay import Replay
         return Replay(args)
-    elif name == "replay_stade":
-        from models.replay_stade import ReplayWithText
+    elif name == "replay_stail":
+        from models.replay_stail import ReplayWithText
         return ReplayWithText(args)
     elif name == "gem":
         from models.gem import GEM
@@ -84,8 +84,8 @@ def get_model(model_name, args):
     elif name == "tagfex":
         from models.tagfex import TagFex
         return TagFex(args)
-    elif name == "tagfex_stade":
-        from models.tagfex_stade import TagFexWithText
+    elif name == "tagfex_stail":
+        from models.tagfex_stail import TagFexWithText
         return TagFexWithText(args)
     else:
         assert 0

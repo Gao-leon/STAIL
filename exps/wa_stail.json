@@ -8,7 +8,7 @@
     "shuffle": true,
     "init_cls": 4,
     "increment": [4,2,2],
-    "model_name": "replay_stade",
+    "model_name": "wa_stail",
     "convnet_type": "resnet18",
     "device": ["2"],
     "seed": [1993],

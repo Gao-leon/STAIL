@@ -34,7 +34,7 @@ models/: Contains the core implementation of all CIL methods.
 
 base.py: The unified base learner.
 
-replay_stade.py, icarl_stade.py, wa_stade.py, tagfex_stade.py: Our proposed +STAIL variants.
+replay_stail.py, icarl_stail.py, wa_stail.py, tagfex_stail.py: Our proposed +STAIL variants.
 
 replay.py, icarl.py, wa.py, tagfex.py, etc.: Original baseline methods.
 
