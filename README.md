@@ -1,4 +1,4 @@
-# STADE: LLM-Based Developmental Mechanism for Medical Image Incremental Learning
+# STAIL: Semantic Text-Anchored Incremental Learning for Medical Imaging via Large Language Models
 
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch 1.10+](https://img.shields.io/badge/pytorch-1.10+-red.svg)](https://pytorch.org/)
@@ -7,9 +7,9 @@
 
 ## 📝 Introduction
 
-This repository provides the official implementation of **STADE**, a novel framework designed for Medical Image Class-Incremental Learning (CIL). 
+This repository provides the official implementation of **STAIL**, a novel framework designed for Medical Image Class-Incremental Learning (CIL). 
 
-Unlike traditional prompt-learning paradigms that freeze the visual backbone, our `+STADE` framework allows the visual encoder to evolve while anchoring it to the stable, robust semantic space of Large Language Models (LLMs). This effectively mitigates the stability-plasticity dilemma in medical scenarios where fine-grained feature adaptation is crucial.
+Unlike traditional prompt-learning paradigms that freeze the visual backbone, our `+STAIL` framework allows the visual encoder to evolve while anchoring it to the stable, robust semantic space of Large Language Models (LLMs). This effectively mitigates the stability-plasticity dilemma in medical scenarios where fine-grained feature adaptation is crucial.
 
 ### ✨ Core Components:
 * **$\mathcal{L}_{DSA}$ (Developmental Semantic Anchoring):** Aligns evolving visual features with global semantic priors to prevent macroscopic drift.
@@ -20,8 +20,8 @@ Our method acts as a plug-and-play module that can be seamlessly integrated with
 
 ---
 Create a virtual environment and install dependencies:
-conda create -n stade python=3.8
-conda activate stade
+conda create -n stail python=3.8
+conda activate stail
 pip install -r requirements.txt
 
 
@@ -34,7 +34,7 @@ models/: Contains the core implementation of all CIL methods.
 
 base.py: The unified base learner.
 
-replay_stade.py, icarl_stade.py, wa_stade.py, tagfex_stade.py: Our proposed +STADE variants.
+replay_stade.py, icarl_stade.py, wa_stade.py, tagfex_stade.py: Our proposed +STAIL variants.
 
 replay.py, icarl.py, wa.py, tagfex.py, etc.: Original baseline methods.
 
