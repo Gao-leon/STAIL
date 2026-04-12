@@ -75,7 +75,7 @@ This code is highly built upon the incredible PyCIL framework. We thank the auth
 19. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**if** $t > 1$ **then** 
 20. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Compute $\mathcal{L}\_{CSE}^t$ using frozen past projectors $\lbrace \theta\_{g\_{proj}^k}\rbrace\_{k=1}^{t-1}$  
 21. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**else** 
-22. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$\mathcal{L}\_{CSE}^t \leftarrow 0$  
+22. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$$   \mathcal{L}_{CSE}^t \leftarrow 0   $$
 23. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**end if** 
 24. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Compute total loss $\mathcal{L}^t$ by Eq. (2)  
 25. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Update trainable parameters by minimizing $\mathcal{L}^t$  
@@ -86,8 +86,8 @@ This code is highly built upon the incredible PyCIL framework. We thank the auth
 30. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Paired Text Retention:** Retain the synchronously paired text reports $\mathcal{E}_{pair}^c$ for selected images  
 31. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Semantic Expansion:** Sample a massive set of extra text reports $\mathcal{E}\_{extra}^c$ (size $\le N\_{text} - N\_{img}$) via *Random Sampling* from the difference set $\mathcal{U}\_c^t = \mathcal{D}\_c^t \setminus \mathcal{E}\_{img}^c$  
 32. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Update Buffers:  
-33. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$\mathcal{M} _ {img} \leftarrow \mathcal{M} _ {img} \cup \mathcal{E} _ {img}^c$  
-34. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$\mathcal{M} \_ {text} \leftarrow \mathcal{M} \_ {text} \cup (\mathcal{E} \_ {pair}^c \cup \mathcal{E} \_ {extra}^c)$  
+33. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$$   \mathcal{M}_{img} \leftarrow \mathcal{M}_{img} \cup \mathcal{E}_{img}^c   $$  
+34. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$$   \mathcal{M}_{text} \leftarrow \mathcal{M}_{text} \cup (\mathcal{E}_{pair}^c \cup \mathcal{E}_{extra}^c)   $$  
 35. &nbsp;&nbsp;&nbsp;&nbsp;**end for** 
 36. **end for** 
 37. **Return** Final model parameters $\Theta$
