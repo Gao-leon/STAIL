@@ -45,18 +45,22 @@ utils/: Utility scripts including data management (data_manager.py), incremental
 🙏 Acknowledgments
 This code is highly built upon the incredible PyCIL framework. We thank the authors for their open-source contribution to the class-incremental learning community. We also thank the creators of huggingface transformers for facilitating LLM integrations.
 
-📑 Supplementary Materials
+### Supplementary Materials
 
-A. Pseudo-code
+### A. Pseudo-code
 Algorithm 1 Training Algorithm for STAIL Framework
 Require: Sequential task datasets T = {D₁, D₂, …, Dₖ},
          Asymmetric memory budgets N_img, N_text
 Ensure: Trained model parameters Θ = {θ_gI, θ_Wproj, θ_CBase, {θ_g_proj^t}_{t=1}^K}
 
 1:  Initialize Buffer: Image buffer M_img ← ∅, Text buffer M_text ← ∅
+
 2:  Initialize Network State: Freeze LLM text encoder θ_gllm
+
 3:  for each incremental task t = 1, 2, …, K do
+
 4:      // 1. Network Status Configuration
+
 5:      if t > 1 then
 6:          Freeze historical task-specific projection heads {θ_g_proj^k}_{k=1}^{t-1}
 7:      end if
@@ -91,7 +95,7 @@ Ensure: Trained model parameters Θ = {θ_gI, θ_Wproj, θ_CBase, {θ_g_proj^t}_
 36: end for
 37: return Final model parameters Θ
 
-B. Supplementary Implementation Details
+### B. Supplementary Implementation Details
 Hardware and LLM Quantization. 
 All experiments were conducted on a server equipped with two NVIDIA A100 (80GB) GPUs. To balance computational performance and memory efficiency, BioMistral-7B was loaded using 4-bit NF4 quantization with double quantization enabled, employing bfloat16 precision for computation.
 Hyperparameters. 
@@ -104,7 +108,7 @@ For baselines using knowledge distillation (iCaRL, WA, TagFex): distillation tem
 Memory Buffer and Exemplar Allocation.
 To ensure fair comparison, all competing methods are evaluated under identical memory budgets. Following our proposed SCB strategy, we employ the Herding selection strategy to select representative image exemplars. Specifically, for the ODIR-5K and MS-CXR datasets, we store a fixed number of 20 image exemplars and 100 text exemplars per class in the memory buffer $\mathcal{M}$. For the US-DATA dataset, we store $5$ image exemplars and 25 text exemplars per class.
 
-C. Theoretical Proof of STAIL
+### C. Theoretical Proof of STAIL
 
 To rigorously justify the efficacy of the STAIL framework, we theoretically analyze how our two core innovations, LDM and SCB, cooperatively establish and preserve robust decision boundaries during CIL.
 
@@ -120,7 +124,7 @@ $$W_1(P_{true}, Q_{trad}) \ge \mathcal{O}(k^{-1/d}),$$where $d$ is the intrinsic
 $$W_1(P_{true}, Q_{SCB}) \le \epsilon_{prior} + \mathcal{O}\left((N+k)^{-1/d}\right).$$  Because the storage cost of text is orders of magnitude lower than that of images, we can easily satisfy $N \gg k$ under the same memory budget. Consequently, the fast-converging error term $\mathcal{O}(N^{-1/d})$ heavily suppresses the slow-converging term $\mathcal{O}(k^{-1/d})$. This yields $\epsilon_{prior} + \mathcal{O}\left((N+k)^{-1/d}\right) \ll \mathcal{O}(k^{-1/d})$ and ultimately leads to the complete proof chain:
 $$ W_1(P_{true}, Q_{SCB})  \ll  W_1(P_{true}, Q_{trad}). $$
 
-D. Additional Experiment
+### D. Additional Experiment
 Dynamic Performance Across Incremental Steps. To intuitively illustrate the dynamic performance of the models during the incremental learning process, Fig. \ref{fig:Incremental_Steps} presents the trajectories of the evaluation metrics across incremental steps (Steps 0 to 5) on the US-DATA dataset. As depicted, the performance of traditional baseline methods inevitably deteriorates with the continuous influx of new tasks. Notably, non-rehearsal method EWC experiences a drastic performance collapse. However, methods equipped with the STAIL framework consistently maintain top-tier performance throughout the entire incremental learning trajectory. Particularly on the AAA-AUC curves, which reflect the global stability of the learning stream, the STAIL variants not only sustain the highest performance levels but also exhibit the smoothest degradation trends. Regarding BWT-AUC, baseline methods exhibit severe volatility and catastrophic forgetting when confronted with continuous distribution shifts, such as the original Replay dropping sharply below -15\%. In contrast, the integration of STAIL substantially mitigates this decline, effectively bounding the BWT-AUC within a minimal negative margin. This dynamic and intuitive visualization compellingly demonstrates the robust anti-forgetting capability of our semantic buffer throughout long-sequence learning. 
 
 Different Category Sequential Experiment.
