@@ -54,7 +54,7 @@ This code is highly built upon the incredible PyCIL framework. We thank the auth
 **Require:** Sequential task datasets $\mathcal{T} = {\mathcal{D}\_1, \mathcal{D}\_2, \dots, \mathcal{D}\_K}$, Asymmetric memory budgets $N\_{img}, N\_{text}$  
 **Ensure:** Trained model parameters $\Theta = \{\theta\_{g\_{I}}, \theta\_{W\_{proj}}, \theta\_{C\_{Base}}, {\theta\_{g\_{proj}^t}\}\_{t=1}^K}$  
 
-1. **Initialize Buffer:** Image buffer $\mathcal{M}_{img} \leftarrow \emptyset$, Text buffer $\mathcal{M}_{text} \leftarrow \emptyset$  
+1. **Initialize Buffer:** Image buffer $\mathcal{M}\_{img} \leftarrow \emptyset$, Text buffer $\mathcal{M}\_{text} \leftarrow \emptyset$  
 2. **Initialize Network State:** **Freeze** LLM text encoder $\theta_{g_{llm}}$  
 3. **for** each incremental task $t = 1, 2, \dots, K$ **do** 
 4. &nbsp;&nbsp;&nbsp;&nbsp;**// 1. Network Status Configuration** 
@@ -64,7 +64,7 @@ This code is highly built upon the incredible PyCIL framework. We thank the auth
 8. &nbsp;&nbsp;&nbsp;&nbsp;**Initialize** current task-specific projection head $\theta_{g_{proj}^t}$ and set it to be trainable  
 9. &nbsp;&nbsp;&nbsp;&nbsp;Set visual encoder $\theta_{g_I}$, cross-modal bridge $\theta_{W_{proj}}$, and classifier $\theta_{C_{Base}}$ trainable  
 10. &nbsp;&nbsp;&nbsp;&nbsp;**// 2. Data Preparation** 
-11. &nbsp;&nbsp;&nbsp;&nbsp;Construct combined training batch $(I_i, S_i) \sim \mathcal{D}_t \cup (\mathcal{M}_{img}, \mathcal{M}_{text})$  
+11. &nbsp;&nbsp;&nbsp;&nbsp;Construct combined training batch $(I\_i, S\_i) \sim \mathcal{D}\_t \cup (\mathcal{M}\_{img}, \mathcal{M}\_{text})$  
 12. &nbsp;&nbsp;&nbsp;&nbsp;**// 3. Training Loop** 
 13. &nbsp;&nbsp;&nbsp;&nbsp;**for** each training step **do** 
 14. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Extract stable semantic features $f_{S_i} = g_{llm}(S_i)$  
@@ -73,21 +73,21 @@ This code is highly built upon the incredible PyCIL framework. We thank the auth
 17. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Compute $\mathcal{L}_{DSA}^t$  
 18. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Compute $\mathcal{L}_{EPA}^t$  
 19. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**if** $t > 1$ **then** 
-20. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Compute $\mathcal{L}_{CSE}^t$ using frozen past projectors $\{\theta_{g_{proj}^k}\}_{k=1}^{t-1}$  
+20. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Compute $\mathcal{L}\_{CSE}^t$ using frozen past projectors $\{\theta\_{g\_{proj}^k}\}\_{k=1}^{t-1}$  
 21. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**else** 
-22. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$\mathcal{L}_{CSE}^t \leftarrow 0$  
+22. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$\mathcal{L}\_{CSE}^t \leftarrow 0$  
 23. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**end if** 
-24. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Compute total loss $\mathcal{L}^t$ by Eq. (\ref{totalloss})  
+24. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Compute total loss $\mathcal{L}^t$ by Eq. (2)  
 25. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Update trainable parameters by minimizing $\mathcal{L}^t$  
 26. &nbsp;&nbsp;&nbsp;&nbsp;**end for** 
 27. &nbsp;&nbsp;&nbsp;&nbsp;**// 4. SCB Update & Exemplar Construction** 
 28. &nbsp;&nbsp;&nbsp;&nbsp;**for** each new class $c \in \mathcal{C}_t$ **do** 
-29. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Visual Core Selection:** Select a sparse set of image exemplars $\mathcal{E}_{img}^c$ (size $\le N_{img}$) via *Herding* strategy  
+29. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Visual Core Selection:** Select a sparse set of image exemplars $\mathcal{E}\_{img}^c$ (size $\le N\_{img}$) via *Herding* strategy  
 30. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Paired Text Retention:** Retain the synchronously paired text reports $\mathcal{E}_{pair}^c$ for selected images  
-31. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Semantic Expansion:** Sample a massive set of extra text reports $\mathcal{E}_{extra}^c$ (size $\le N_{text} - N_{img}$) via *Random Sampling* from the difference set $\mathcal{U}_c^t = \mathcal{D}_c^t \setminus \mathcal{E}_{img}^c$  
+31. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Semantic Expansion:** Sample a massive set of extra text reports $\mathcal{E}\_{extra}^c$ (size $\le N\_{text} - N\_{img}$) via *Random Sampling* from the difference set $\mathcal{U}\_c^t = \mathcal{D}\_c^t \setminus \mathcal{E}\_{img}^c$  
 32. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Update Buffers:  
-33. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$\mathcal{M}_{img} \leftarrow \mathcal{M}_{img} \cup \mathcal{E}_{img}^c$  
-34. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$\mathcal{M}_{text} \leftarrow \mathcal{M}_{text} \cup (\mathcal{E}_{pair}^c \cup \mathcal{E}_{extra}^c)$  
+33. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$\mathcal{M}\_{img} \leftarrow \mathcal{M}\_{img} \cup \mathcal{E}\_{img}^c$  
+34. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$\mathcal{M}\_{text} \leftarrow \mathcal{M}\_{text} \cup (\mathcal{E}\_{pair}^c \cup \mathcal{E}\_{extra}^c)$  
 35. &nbsp;&nbsp;&nbsp;&nbsp;**end for** 
 36. **end for** 
 37. **Return** Final model parameters $\Theta$
@@ -106,10 +106,10 @@ This code is highly built upon the incredible PyCIL framework. We thank the auth
 
 To rigorously justify the efficacy of the STAIL framework, we theoretically analyze how our two core innovations, LDM and SCB, cooperatively establish and preserve robust decision boundaries during CIL.
 
-**LLM Anchoring Establishes Superior Initial Boundaries.** Traditional CIL models are initialized from scratch, mapping visual inputs into a highly plastic, unconstrained feature space. This often results in narrow margins between class boundaries, making them highly susceptible to being overwritten (catastrophic forgetting) when new data arrives. In our framework, the developmental semantic anchoring ($\mathcal{L}_{DSA}$) explicitly constrains the visual feature space $\mathcal{Z}_{vis}$ to align with the frozen semantic space of the pre-trained LLM, $\mathcal{Z}_{text}$. Because the LLM has been pre-trained on massive corpora, its semantic space inherently possesses high inter-class separability and a robust geometric structure.
+**LLM Anchoring Establishes Superior Initial Boundaries.** Traditional CIL models are initialized from scratch, mapping visual inputs into a highly plastic, unconstrained feature space. This often results in narrow margins between class boundaries, making them highly susceptible to being overwritten (catastrophic forgetting) when new data arrives. In our framework, the developmental semantic anchoring ($\mathcal{L}\_{DSA}$) explicitly constrains the visual feature space $\mathcal{Z}\_{vis}$ to align with the frozen semantic space of the pre-trained LLM, $\mathcal{Z}_{text}$. Because the LLM has been pre-trained on massive corpora, its semantic space inherently possesses high inter-class separability and a robust geometric structure.
 
-*Proposition 1 (Margin Enhancement via Semantic Anchoring).* Let $\gamma_{vis}$ be the margin of the decision boundary in the unconstrained visual space, and $\gamma_{text}$ be the margin in the frozen LLM semantic space. By minimizing $\mathcal{L}_{DSA}$, we project visual features such that $\mathcal{Z}_{vis} \rightarrow \mathcal{Z}_{text}$. Consequently, the visual margin is bounded by the superior semantic margin:
-$$\gamma_{vis} \ge \gamma_{text} - \epsilon_{align},$$
+*Proposition 1 (Margin Enhancement via Semantic Anchoring).* Let $\gamma_{vis}$ be the margin of the decision boundary in the unconstrained visual space, and $\gamma_{text}$ be the margin in the frozen LLM semantic space. By minimizing $\mathcal{L}\_{DSA}$, we project visual features such that $\mathcal{Z}\_{vis} \rightarrow \mathcal{Z}\_{text}$. Consequently, the visual margin is bounded by the superior semantic margin:
+$$\gamma\_{vis} \ge \gamma\_{text} - \epsilon\_{align},$$
 where $\epsilon_{align}$ is the residual alignment error. According to statistical learning theory, the generalization error bound $\mathcal{E}$ for a classification task is inversely proportional to the margin:
 $$\mathcal{E} \le \mathcal{O}\left(\frac{1}{\sqrt{n}\gamma}\right).$$
 By utilizing the LLM as a developmental anchor via $\mathcal{L}_{DSA}$ and refining it via $\mathcal{L}_{EPA}$, the initial decision boundaries for new clinical tasks are expected to achieve a larger margin ($\gamma_{vis} \approx \gamma_{text}$).
