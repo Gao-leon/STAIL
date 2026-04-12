@@ -163,7 +163,7 @@ Similar performance gains were observed when tail classes arrived in later stage
 To investigate the sensitivity of the loss function weights in the STAIL framework, we conducted a hyperparameter analysis on the ODIR-5K dataset based on the best-performing TagFex+STAIL baseline. The framework involves three core hyperparameters: $\lambda_{DSA}$, $\lambda_{EPA}$, and $\lambda_{CSE}$. To efficiently navigate the extensive search space, we adopted a step-by-step fixing strategy. Specifically, we sequentially varied one parameter within the search space $\{0.01, 0.1, 1, 1.5, 10\}$ while keeping the other two fixed at their optimal values (i.e., $\lambda_{DSA}=1$, $\lambda_{EPA}=1.5$, and $\lambda_{CSE}=1$).
 
 ![Sensitivity analysis on hyperparameters](supplementary/hyperparams_results.png)
-*(Sensitivity analysis on hyperparameters: $\lambda_{DSA}$, $\lambda_{EPA}$, and $\lambda_{CSE}$.)*
+*(Sensitivity analysis on hyperparameters: $\lambda\_{DSA}$, $\lambda\_{EPA}$, and $\lambda\_{CSE}$.)*
 
 As illustrated in the figure above, the comprehensive performance of the STAIL framework exhibits a classic inverted-U shape with respect to the variations in each hyperparameter, profoundly reflecting the trade-off between stability and plasticity in incremental learning.
 
