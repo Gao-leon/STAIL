@@ -51,8 +51,8 @@ This code is highly built upon the incredible PyCIL framework. We thank the auth
 
 **Algorithm 1: Training Algorithm for STAIL Framework**
 
-**Require:** Sequential task datasets $\mathcal{T} = {\mathcal{D}\_1, \mathcal{D}\_2, \dots, \mathcal{D}\_K}$, Asymmetric memory budgets $N\_{img}, N\_{text}$  
-**Ensure:** Trained model parameters $\Theta = \{\theta\_{g\_{I}}, \theta\_{W\_{proj}}, \theta\_{C\_{Base}}, {\theta\_{g\_{proj}^t}\}\_{t=1}^K}$  
+**Require:** Sequential task datasets $\mathcal{T} = \lbrace\mathcal{D}\_1, \mathcal{D}\_2, \dots, \mathcal{D}\_K \rbrace$, Asymmetric memory budgets $N\_{img}, N\_{text}$  
+**Ensure:** Trained model parameters $\Theta = \lbrace \theta\_{g\_{I}}, \theta\_{W\_{proj}}, \theta\_{C\_{Base}}, \lbrace \theta\_{g\_{proj}^t}\rbrace\_{t=1}^K \rbrace$  
 
 1. **Initialize Buffer:** Image buffer $\mathcal{M}\_{img} \leftarrow \emptyset$, Text buffer $\mathcal{M}\_{text} \leftarrow \emptyset$  
 2. **Initialize Network State:** **Freeze** LLM text encoder $\theta_{g_{llm}}$  
@@ -82,12 +82,12 @@ This code is highly built upon the incredible PyCIL framework. We thank the auth
 26. &nbsp;&nbsp;&nbsp;&nbsp;**end for** 
 27. &nbsp;&nbsp;&nbsp;&nbsp;**// 4. SCB Update & Exemplar Construction** 
 28. &nbsp;&nbsp;&nbsp;&nbsp;**for** each new class $c \in \mathcal{C}_t$ **do** 
-29. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Visual Core Selection:** Select a sparse set of image exemplars $\mathcal{E}\_{img}^c$ (size $\le N\_{img}$) via *Herding* strategy  
-30. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Paired Text Retention:** Retain the synchronously paired text reports $\mathcal{E}_{pair}^c$ for selected images  
-31. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Semantic Expansion:** Sample a massive set of extra text reports $\mathcal{E}\_{extra}^c$ (size $\le N\_{text} - N\_{img}$) via *Random Sampling* from the difference set $\mathcal{U}\_c^t = \mathcal{D}\_c^t \setminus \mathcal{E}\_{img}^c$  
+29. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Visual Core Selection:** Select a sparse set of image exemplars $\mathscr{E}\_{img}^c$ (size $\le N\_{img}$) via *Herding* strategy  
+30. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Paired Text Retention:** Retain the synchronously paired text reports $\mathscr{E}_{pair}^c$ for selected images  
+31. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Semantic Expansion:** Sample a massive set of extra text reports $\mathscr{E}\_{extra}^c$ (size $\le N\_{text} - N\_{img}$) via *Random Sampling* from the difference set $\mathcal{U}\_c^t = \mathcal{D}\_c^t \setminus \mathscr{E}\_{img}^c$  
 32. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Update Buffers:  
-33. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$\mathcal{M}\_{img} \leftarrow \mathcal{M}\_{img} \cup \mathcal{E}\_{img}^c$  
-34. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$\mathcal{M}\_{text} \leftarrow \mathcal{M}\_{text} \cup (\mathcal{E}\_{pair}^c \cup \mathcal{E}\_{extra}^c)$  
+33. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$\mathcal{M}_{img} \leftarrow \mathcal{M}_{img} \cup \mathscr{E}_{img}^c$  
+34. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$\mathcal{M}\_{text} \leftarrow \mathcal{M}\_{text} \cup (\mathscr{E}\_{pair}^c \cup \mathscr{E}\_{extra}^c)$  
 35. &nbsp;&nbsp;&nbsp;&nbsp;**end for** 
 36. **end for** 
 37. **Return** Final model parameters $\Theta$
@@ -110,8 +110,8 @@ To rigorously justify the efficacy of the STAIL framework, we theoretically anal
 
 *Proposition 1 (Margin Enhancement via Semantic Anchoring).* Let $\gamma_{vis}$ be the margin of the decision boundary in the unconstrained visual space, and $\gamma_{text}$ be the margin in the frozen LLM semantic space. By minimizing $\mathcal{L}\_{DSA}$, we project visual features such that $\mathcal{Z}\_{vis} \rightarrow \mathcal{Z}\_{text}$. Consequently, the visual margin is bounded by the superior semantic margin:
 $$\gamma\_{vis} \ge \gamma\_{text} - \epsilon\_{align},$$
-where $\epsilon_{align}$ is the residual alignment error. According to statistical learning theory, the generalization error bound $\mathcal{E}$ for a classification task is inversely proportional to the margin:
-$$\mathcal{E} \le \mathcal{O}\left(\frac{1}{\sqrt{n}\gamma}\right).$$
+where $\epsilon_{align}$ is the residual alignment error. According to statistical learning theory, the generalization error bound $\mathscr{E}$ for a classification task is inversely proportional to the margin:
+$$\mathscr{E} \le \mathcal{O}\left(\frac{1}{\sqrt{n}\gamma}\right).$$
 By utilizing the LLM as a developmental anchor via $\mathcal{L}\_{DSA}$ and refining it via $\mathcal{L}\_{EPA}$, the initial decision boundaries for new clinical tasks are expected to achieve a larger margin ($\gamma_{vis} \approx \gamma_{text}$).
 
 **Asymmetric SCB Densely Simulates Old Task Distributions.** When learning a new task, traditional rehearsal methods attempt to preserve old boundaries by replaying a sparse buffer of $k$ images. However, medical image manifolds are highly complex. A small $k$ fails to capture the true intra-class variance, resulting in gaps in the support of the distribution that lead to boundary collapse. Our SCB utilizes an asymmetric design, storing $k$ image visual cores alongside $N$ paired/extra text exemplars ($N \gg k$). We define the true underlying data distribution for an old class as $P_{true}$, the approximate distribution of traditional methods as $Q_{trad}$, and the approximate distribution of our SCB as $Q_{SCB}$.
