@@ -47,6 +47,59 @@ This code is highly built upon the incredible PyCIL framework. We thank the auth
 
 # Supplementary Materials
 
+## 📑 Supplementary Materials
+
+以下为论文的完整补充材料（伪代码、实现细节、理论证明及额外实验结果），全部以 Markdown 格式呈现，便于在线阅读。
+
+### A. Pseudo-code
+
+**Algorithm 1** Training Algorithm for STAIL Framework
+
+```pseudocode
+Require: Sequential task datasets T = {D₁, D₂, …, Dₖ},
+         Asymmetric memory budgets N_img, N_text
+Ensure: Trained model parameters Θ = {θ_gI, θ_Wproj, θ_CBase, {θ_gt_proj}ₖ_{t=1}}
+
+1: Initialize Buffer: Image buffer M_img ← ∅, Text buffer M_text ← ∅
+2: Initialize Network State: Freeze LLM text encoder θ_gllm
+3: for each incremental task t = 1, 2, …, K do
+4:     // 1. Network Status Configuration
+5:     if t > 1 then
+6:         Freeze historical task-specific projection heads {θ_gk_proj}ₜ₋₁_{k=1}
+7:     end if
+8:     Initialize current task-specific projection head θ_gt_proj and set it to be trainable
+9:     Set visual encoder θ_gI, cross-modal bridge θ_Wproj, and classifier θ_CBase trainable
+10:    // 2. Data Preparation
+11:    Construct combined training batch (Iᵢ, Sᵢ) ∼ D_t ∪ (M_img, M_text)
+12:    // 3. Training Loop
+13:    for each training step do
+14:        Extract stable semantic features f_Si = g_llm(S_i)
+15:        Extract and project visual features f_Ii = W_proj g_I(I_i)
+16:        Compute baseline CIL loss L_t^Base
+17:        Compute L_t^DSA
+18:        Compute L_t^EPA
+19:        if t > 1 then
+20:            Compute L_t^CSE using frozen past projectors {θ_gk_proj}ₜ₋₁_{k=1}
+21:        else
+22:            L_t^CSE ← 0
+23:        end if
+24:        Compute total loss L_t by Eq. (2)
+25:        Update trainable parameters by minimizing L_t
+26:    end for
+27:    // 4. SCB Update & Exemplar Construction
+28:    for each new class c ∈ C_t do
+29:        Visual Core Selection: Select a sparse set of image exemplars E_c^img (size ≤ N_img) via Herding strategy
+30:        Paired Text Retention: Retain the synchronously paired text reports E_c^pair
+31:        Semantic Expansion: Sample a massive set of extra text reports E_c^extra (size ≤ N_text−N_img)
+32:        Update Buffers:
+33:            M_img ← M_img ∪ E_c^img
+34:            M_text ← M_text ∪ (E_c^pair ∪ E_c^extra)
+35:    end for
+36: end for
+37: return Final model parameters Θ
+
+
+
 ## 1. Pseudo-code
 
 **Algorithm 1: Training Algorithm for STAIL Framework**
