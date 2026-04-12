@@ -112,7 +112,7 @@ To rigorously justify the efficacy of the STAIL framework, we theoretically anal
 $$\gamma\_{vis} \ge \gamma\_{text} - \epsilon\_{align},$$
 where $\epsilon_{align}$ is the residual alignment error. According to statistical learning theory, the generalization error bound $\mathcal{E}$ for a classification task is inversely proportional to the margin:
 $$\mathcal{E} \le \mathcal{O}\left(\frac{1}{\sqrt{n}\gamma}\right).$$
-By utilizing the LLM as a developmental anchor via $\mathcal{L}_{DSA}$ and refining it via $\mathcal{L}_{EPA}$, the initial decision boundaries for new clinical tasks are expected to achieve a larger margin ($\gamma_{vis} \approx \gamma_{text}$).
+By utilizing the LLM as a developmental anchor via $\mathcal{L}\_{DSA}$ and refining it via $\mathcal{L}\_{EPA}$, the initial decision boundaries for new clinical tasks are expected to achieve a larger margin ($\gamma_{vis} \approx \gamma_{text}$).
 
 **Asymmetric SCB Densely Simulates Old Task Distributions.** When learning a new task, traditional rehearsal methods attempt to preserve old boundaries by replaying a sparse buffer of $k$ images. However, medical image manifolds are highly complex. A small $k$ fails to capture the true intra-class variance, resulting in gaps in the support of the distribution that lead to boundary collapse. Our SCB utilizes an asymmetric design, storing $k$ image visual cores alongside $N$ paired/extra text exemplars ($N \gg k$). We define the true underlying data distribution for an old class as $P_{true}$, the approximate distribution of traditional methods as $Q_{trad}$, and the approximate distribution of our SCB as $Q_{SCB}$.
 
