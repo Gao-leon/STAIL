@@ -47,10 +47,6 @@ This code is highly built upon the incredible PyCIL framework. We thank the auth
 
 # Supplementary Materials
 
-## 📑 Supplementary Materials
-
-以下为论文的完整补充材料（伪代码、实现细节、理论证明及额外实验结果），全部以 Markdown 格式呈现，便于在线阅读。
-
 ### A. Pseudo-code
 
 **Algorithm 1** Training Algorithm for STAIL Framework
@@ -98,42 +94,6 @@ Ensure: Trained model parameters Θ = {θ_gI, θ_Wproj, θ_CBase, {θ_gt_proj}�
 36: end for
 37: return Final model parameters Θ
 
-
-
-## 1. Pseudo-code
-
-**Algorithm 1: Training Algorithm for STAIL Framework**
-
-**Input:** Sequential task datasets $\mathcal{T} = \{\mathcal{D}_1, \mathcal{D}_2, \dots, \mathcal{D}_K\}$, Asymmetric memory budgets $N_{img}, N_{text}$  
-**Output:** Trained model parameters $\Theta = \{\theta_{g_I}, \theta_{W_{proj}}, \theta_{C_{Base}}, \{\theta_{g_{proj}^t}\}_{t=1}^K\}$  
-
-1. **Initialize Buffer:** Image buffer $\mathcal{M}_{img} \leftarrow \emptyset$, Text buffer $\mathcal{M}_{text} \leftarrow \emptyset$  
-2. **Initialize Network State:** **Freeze** LLM text encoder $\theta_{g_{llm}}$  
-3. **For** each incremental task $t = 1, 2, \dots, K$ **do**:  
-4. &nbsp;&nbsp;&nbsp;&nbsp;*// 1. Network Status Configuration* 5. &nbsp;&nbsp;&nbsp;&nbsp;**If** $t > 1$ **then** 6. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Freeze historical task-specific projection heads $\{\theta_{g_{proj}^k}\}_{k=1}^{t-1}$  
-7. &nbsp;&nbsp;&nbsp;&nbsp;**End If** 8. &nbsp;&nbsp;&nbsp;&nbsp;**Initialize** current task-specific projection head $\theta_{g_{proj}^t}$ and set it to be trainable  
-9. &nbsp;&nbsp;&nbsp;&nbsp;Set visual encoder $\theta_{g_I}$, cross-modal bridge $\theta_{W_{proj}}$, and classifier $\theta_{C_{Base}}$ trainable  
-10. &nbsp;&nbsp;&nbsp;&nbsp;*// 2. Data Preparation* 11. &nbsp;&nbsp;&nbsp;&nbsp;Construct combined training batch $(I_i, S_i) \sim \mathcal{D}_t \cup (\mathcal{M}_{img}, \mathcal{M}_{text})$  
-12. &nbsp;&nbsp;&nbsp;&nbsp;*// 3. Training Loop* 13. &nbsp;&nbsp;&nbsp;&nbsp;**For** each training step **do**:  
-14. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Extract stable semantic features $f_{S_i} = g_{llm}(S_i)$  
-15. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Extract and project visual features $f_{I_i} = W_{proj}g_I(I_i)$  
-16. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Compute baseline CIL loss $\mathcal{L}_{Base}^t$  
-17. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Compute $\mathcal{L}_{DSA}^t$  
-18. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Compute $\mathcal{L}_{EPA}^t$  
-19. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**If** $t > 1$ **then** 20. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Compute $\mathcal{L}_{CSE}^t$ using frozen past projectors $\{\theta_{g_{proj}^k}\}_{k=1}^{t-1}$  
-21. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Else** 22. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$\mathcal{L}_{CSE}^t \leftarrow 0$  
-23. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**End If** 24. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Compute total loss $\mathcal{L}^t$  
-25. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Update trainable parameters by minimizing $\mathcal{L}^t$  
-26. &nbsp;&nbsp;&nbsp;&nbsp;**End For** 27. &nbsp;&nbsp;&nbsp;&nbsp;*// 4. SCB Update & Exemplar Construction* 28. &nbsp;&nbsp;&nbsp;&nbsp;**For** each new class $c \in \mathcal{C}_t$ **do**:  
-29. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Visual Core Selection:** Select a sparse set of image exemplars $\mathcal{E}_{img}^c$ (size $\le N_{img}$) via *Herding* strategy  
-30. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Paired Text Retention:** Retain the synchronously paired text reports $\mathcal{E}_{pair}^c$ for selected images  
-31. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Semantic Expansion:** Sample a massive set of extra text reports $\mathcal{E}_{extra}^c$ (size $\le N_{text} - N_{img}$) via *Random Sampling* from the difference set $\mathcal{U}_c^t = \mathcal{D}_c^t \setminus \mathcal{E}_{img}^c$  
-32. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Update Buffers:  
-33. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$\mathcal{M}_{img} \leftarrow \mathcal{M}_{img} \cup \mathcal{E}_{img}^c$  
-34. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$\mathcal{M}_{text} \leftarrow \mathcal{M}_{text} \cup (\mathcal{E}_{pair}^c \cup \mathcal{E}_{extra}^c)$  
-35. &nbsp;&nbsp;&nbsp;&nbsp;**End For** 36. **End For** 37. **Return** Final model parameters $\Theta$
-
----
 
 ## 2. Supplementary Implementation Details
 
