@@ -51,8 +51,8 @@ This code is highly built upon the incredible PyCIL framework. We thank the auth
 
 **Algorithm 1: Training Algorithm for STAIL Framework**
 
-**Require:** Sequential task datasets $\mathcal{T} = \{\mathcal{D}\_1, \mathcal{D}\_2, \dots, \mathcal{D}\_K\}$, Asymmetric memory budgets $N\_{img}, N\_{text}$  
-**Ensure:** Trained model parameters $\Theta = \{\theta\_{g\_{I}}, \theta\_{W\_{proj}}, \theta\_{C\_{Base}}, \{\theta\_{g\_{proj}^t}\}\_{t=1}^K\}$  
+**Require:** Sequential task datasets $\mathcal{T} = {\mathcal{D}\_1, \mathcal{D}\_2, \dots, \mathcal{D}\_K}$, Asymmetric memory budgets $N\_{img}, N\_{text}$  
+**Ensure:** Trained model parameters $\Theta = \{\theta\_{g\_{I}}, \theta\_{W\_{proj}}, \theta\_{C\_{Base}}, {\theta\_{g\_{proj}^t}\}\_{t=1}^K}$  
 
 1. **Initialize Buffer:** Image buffer $\mathcal{M}_{img} \leftarrow \emptyset$, Text buffer $\mathcal{M}_{text} \leftarrow \emptyset$  
 2. **Initialize Network State:** **Freeze** LLM text encoder $\theta_{g_{llm}}$  
@@ -133,7 +133,7 @@ To intuitively illustrate the dynamic performance of the models during the incre
 
 Particularly on the AAA-AUC curves, which reflect the global stability of the learning stream, the STAIL variants not only sustain the highest performance levels but also exhibit the smoothest degradation trends. Regarding BWT-AUC, baseline methods exhibit severe volatility and catastrophic forgetting when confronted with continuous distribution shifts, such as the original Replay dropping sharply below -15%. In contrast, the integration of STAIL substantially mitigates this decline, effectively bounding the BWT-AUC within a minimal negative margin. This dynamic and intuitive visualization compellingly demonstrates the robust anti-forgetting capability of our semantic buffer throughout long-sequence learning.
 
-![Avg-AUC, AAA-AUC, and BWT-AUC at each incremental step on US-DATA](supplementary materials/US_DATA_Incremental_Steps.png)
+![Avg-AUC, AAA-AUC, and BWT-AUC at each incremental step on US-DATA](supplementary/US_DATA_Incremental_Steps.png)
 *(Avg-AUC, AAA-AUC, and BWT-AUC at each incremental step on US-DATA, averaged across three runs.)*
 
 ### Different Category Sequential Experiment
@@ -162,7 +162,7 @@ Similar performance gains were observed when tail classes arrived in later stage
 
 To investigate the sensitivity of the loss function weights in the STAIL framework, we conducted a hyperparameter analysis on the ODIR-5K dataset based on the best-performing TagFex+STAIL baseline. The framework involves three core hyperparameters: $\lambda_{DSA}$, $\lambda_{EPA}$, and $\lambda_{CSE}$. To efficiently navigate the extensive search space, we adopted a step-by-step fixing strategy. Specifically, we sequentially varied one parameter within the search space $\{0.01, 0.1, 1, 1.5, 10\}$ while keeping the other two fixed at their optimal values (i.e., $\lambda_{DSA}=1$, $\lambda_{EPA}=1.5$, and $\lambda_{CSE}=1$).
 
-![Sensitivity analysis on hyperparameters](supplementary materials/hyperparams_results.png)
+![Sensitivity analysis on hyperparameters](supplementary/hyperparams_results.png)
 *(Sensitivity analysis on hyperparameters: $\lambda_{DSA}$, $\lambda_{EPA}$, and $\lambda_{CSE}$.)*
 
 As illustrated in the figure above, the comprehensive performance of the STAIL framework exhibits a classic inverted-U shape with respect to the variations in each hyperparameter, profoundly reflecting the trade-off between stability and plasticity in incremental learning.
