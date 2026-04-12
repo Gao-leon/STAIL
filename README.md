@@ -51,8 +51,8 @@ This code is highly built upon the incredible PyCIL framework. We thank the auth
 
 **Algorithm 1: Training Algorithm for STAIL Framework**
 
-**Require:** Sequential task datasets $\mathcal{T} = \{\mathcal{D}_1, \mathcal{D}_2, \dots, \mathcal{D}_K\}$, Asymmetric memory budgets $N_{img}, N_{text}$  
-**Ensure:** Trained model parameters $\Theta = \{\theta_{g_I}, \theta_{W_{proj}}, \theta_{C_{Base}}, \{\theta_{g_{proj}^t}\}_{t=1}^K\}$  
+**Require:** Sequential task datasets $\mathcal{T} = \{\mathcal{D}\sb{1}, \mathcal{D}\sb{2}, \dots, \mathcal{D}\sb{K}\}$, Asymmetric memory budgets $N\sb{img}, N\sb{text}$  
+**Ensure:** Trained model parameters $\Theta = \{\theta\sb{g\sb{I}}, \theta\sb{W\sb{proj}}, \theta\sb{C\sb{Base}}, \{\theta\sb{g\sb{proj}^t}\}\sb{t=1}^K\}$  
 
 1. **Initialize Buffer:** Image buffer $\mathcal{M}_{img} \leftarrow \emptyset$, Text buffer $\mathcal{M}_{text} \leftarrow \emptyset$  
 2. **Initialize Network State:** **Freeze** LLM text encoder $\theta_{g_{llm}}$  
@@ -146,13 +146,13 @@ Particularly on the AAA-AUC curves, which reflect the global stability of the le
 | DER | 55.73 | 57.41 | -1.57 | 56.21 | 62.68 | -4.13 | 60.38 | 63.14 | -2.80 |
 | MEMO | 57.33 | 60.75 | -4.21 | 59.17 | 60.37 | -0.81 | 59.72 | **64.50** | -15.44 |
 | Replay | 57.50 | 57.87 | -2.08 | 50.94 | 58.45 | -10.34 | 58.84 | 60.99 | -4.67 |
-| **+STAIL(Ours)** | 59.40 (↑1.90) | 58.03 (↑0.16) | 6.02 (↑8.10) | 56.68 (↑5.74) | 59.51 (↑1.06) | -2.82 (↑7.52) | 59.54 (↑0.70) | 61.95 (↑0.96) | -5.52 (↓0.85) |
+| **+STAIL(Ours)** | 59.40 ($\color{blue}{\uparrow 1.90}$) | 58.03 ($\color{blue}{\uparrow 0.16}$) | 6.02 ($\color{blue}{\uparrow 8.10}$) | 56.68 ($\color{blue}{\uparrow 5.74}$) | 59.51 ($\color{blue}{\uparrow 1.06}$) | -2.82 ($\color{blue}{\uparrow 7.52}$) | 59.54 ($\color{blue}{\uparrow 0.70}$) | 61.95 ($\color{blue}{\uparrow 0.96}$) | -5.52 ($\downarrow 0.85$) |
 | iCaRL | 55.99 | 56.18 | 2.49 | 53.39 | 58.69 | -0.29 | 55.91 | 59.05 | -8.01 |
-| **+STAIL(Ours)** | 62.06 (↑6.07) | 58.92 (↑2.74) | 3.79 (↑1.30) | 53.84 (↑0.45) | 59.48 (↑0.79) | 0.02 (↑0.31) | 59.10 (↑3.19) | 62.02 (↑2.97) | -5.96 (↑2.05) |
+| **+STAIL(Ours)** | 62.06 ($\color{blue}{\uparrow 6.07}$) | 58.92 ($\color{blue}{\uparrow 2.74}$) | 3.79 ($\color{blue}{\uparrow 1.30}$) | 53.84 ($\color{blue}{\uparrow 0.45}$) | 59.48 ($\color{blue}{\uparrow 0.79}$) | 0.02 ($\color{blue}{\uparrow 0.31}$) | 59.10 ($\color{blue}{\uparrow 3.19}$) | 62.02 ($\color{blue}{\uparrow 2.97}$) | -5.96 ($\color{blue}{\uparrow 2.05}$) |
 | WA | 58.74 | 58.72 | -1.02 | 58.28 | 61.01 | **1.25** | 56.62 | 60.29 | -10.30 |
-| **+STAIL(Ours)** | 60.92 (↑2.18) | 59.11 (↑0.39) | 1.95 (↑2.97) | **60.46** (↑2.18) | 62.28 (↑1.27) | 0.98 (↓0.27) | **64.19** (↑7.57) | **64.48** (↑4.19) | **-1.12** (↑9.18) |
+| **+STAIL(Ours)** | 60.92 ($\color{blue}{\uparrow 2.18}$) | 59.11 ($\color{blue}{\uparrow 0.39}$) | 1.95 ($\color{blue}{\uparrow 2.97}$) | **60.46** ($\color{blue}{\uparrow 2.18}$) | 62.28 ($\color{blue}{\uparrow 1.27}$) | 0.98 ($\downarrow 0.27$) | **64.19** ($\color{blue}{\uparrow 7.57}$) | **64.48** ($\color{blue}{\uparrow 4.19}$) | **-1.12** ($\color{blue}{\uparrow 9.18}$) |
 | TagFex | 51.53 | 56.38 | -2.15 | 52.82 | 58.03 | -1.76 | 58.87 | 60.55 | -6.01 |
-| **+STAIL(Ours)** | **63.50** (↑11.97) | **61.57** (↑5.19) | -1.96 (↑0.19) | 59.48 (↑6.66) | **63.17** (↑5.14) | -1.19 (↑0.57) | 60.77 (↑1.90) | 61.03 (↑0.48) | -8.66 (↓2.65) |
+| **+STAIL(Ours)** | **63.50** ($\color{blue}{\uparrow 11.97}$) | **61.57** ($\color{blue}{\uparrow 5.19}$) | -1.96 ($\color{blue}{\uparrow 0.19}$) | 59.48 ($\color{blue}{\uparrow 6.66}$) | **63.17** ($\color{blue}{\uparrow 5.14}$) | -1.19 ($\color{blue}{\uparrow 0.57}$) | 60.77 ($\color{blue}{\uparrow 1.90}$) | 61.03 ($\color{blue}{\uparrow 0.48}$) | -8.66 ($\downarrow 2.65$) |
 
 To evaluate the robustness of the STAIL framework against the long-tail distribution of the MS-CXR dataset, we conducted experiments across three category ordering scenarios: tail classes appearing at the beginning (Task 0), middle (Task 1), or end (Task 2) of the learning sequence. The most challenging configuration is the scenario in which tail classes are present in Task 0, where fragile feature spaces constructed from scarce data are highly susceptible to being overwritten by subsequent head-class updates. In this setting, the WA method’s catastrophic forgetting (BWT-AUC -10.30%) was mitigated by STAIL, which recovered BWT-AUC to -1.12%, demonstrating that SCB provided textual semantics act as vital anchors for fragile representations.
 
